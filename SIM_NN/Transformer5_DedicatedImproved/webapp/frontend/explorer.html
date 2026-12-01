@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIM Pilot Robustness Explorer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topnav">
+    <div class="topnav-inner">
+      <a class="topnav-brand" href="index.html">
+        <svg class="brand-mark-sm" viewBox="0 0 36 36" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="7"/>
+          <rect x="7" y="13" width="5" height="10" rx="1" class="bm-a"/>
+          <rect x="15.5" y="9" width="5" height="18" rx="1" class="bm-b"/>
+          <rect x="24" y="13" width="5" height="10" rx="1" class="bm-a"/>
+        </svg>
+        <span>SIM Pilot Explorer</span>
+      </a>
+      <nav class="topnav-links">
+        <a href="index.html">Home</a>
+        <a href="explorer.html" class="active">Explorer</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="results.html">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div>
+          <h1>Explorer</h1>
+          <p class="subtitle">22 Transformers trained end-to-end on raw, noisy uplink pilots. Pick a combination to see how it holds up as the pilot gets noisier.</p>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">Users (K)</div>
+        <div class="seg" id="seg-k"></div>
+      </div>
+      <div class="control-group">
+        <div class="control-label">SIM layers (L)</div>
+        <div class="seg" id="seg-l"></div>
+      </div>
+      <div class="control-group">
+        <div class="control-label">Phase bits</div>
+        <div class="seg" id="seg-b"></div>
+      </div>
+
+      <div class="methodology">
+        <button class="disclosure" id="method-toggle" aria-expanded="false">
+          <span>Methodology</span><span class="chev">&rsaquo;</span>
+        </button>
+        <div class="disclosure-body" id="method-body" hidden>
+          <p>Each model is a Transformer trained end-to-end on the raw, uncorrected noisy uplink pilot (&ldquo;Option&nbsp;1&rdquo;) &mdash; no MMSE channel correction is applied before beamforming. Training samples pilot SNR uniformly over &minus;10&nbsp;to&nbsp;30&nbsp;dB; evaluation sweeps a fixed SNR grid and scores sum rate against the true channel. SIM phase shifts at every layer are quantized to the stated bit depth via a straight-through estimator during training.</p>
+        </div>
+      </div>
+
+      <footer class="side-footer">SIM&ndash;Transformer Beamforming<br>Flask API &middot; vanilla JS frontend</footer>
+    </aside>
+
+    <main class="content">
+      <section class="schematic-panel">
+        <div class="panel-title">System under test</div>
+        <svg id="schematic" viewBox="0 0 760 150" preserveAspectRatio="xMidYMid meet"></svg>
+      </section>
+
+      <section class="stats">
+        <div class="stat">
+          <div class="stat-label">Sum rate @ 30 dB pilot SNR</div>
+          <div class="stat-value" id="stat-ceiling">&mdash; <small>bit/s/Hz</small></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Sum rate @ -10 dB pilot SNR</div>
+          <div class="stat-value" id="stat-floor">&mdash; <small>bit/s/Hz</small></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">vs. perfect channel knowledge</div>
+          <div class="stat-value" id="stat-perfect">&mdash;</div>
+          <div class="stat-delta" id="stat-delta"></div>
+        </div>
+      </section>
+
+      <p class="insight" id="insight"></p>
+
+      <section class="chart-panel">
+        <div class="chart-header">
+          <div class="chart-title">Sum rate vs. pilot SNR</div>
+          <button class="export-btn" id="export-btn" type="button">Export CSV</button>
+        </div>
+        <div class="legend">
+          <span><span class="sw" style="background:var(--accent)"></span>Pilot-robust model (Option 1)</span>
+          <span><span class="sw ref-sw"></span>Perfect-channel-knowledge ceiling</span>
+        </div>
+        <svg id="chart" viewBox="0 0 820 360" preserveAspectRatio="xMidYMid meet"></svg>
+      </section>
+
+      <section class="table-panel">
+        <div class="table-title">Every tested point for this combination</div>
+        <table>
+          <thead><tr><th>Pilot SNR</th><th>Sum rate</th><th>% of ceiling</th></tr></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+        <p class="note" id="footnote"></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

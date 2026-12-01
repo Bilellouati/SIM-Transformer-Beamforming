@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Methodology &middot; SIM Pilot Robustness Explorer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topnav">
+    <div class="topnav-inner">
+      <a class="topnav-brand" href="index.html">
+        <svg class="brand-mark-sm" viewBox="0 0 36 36" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="7"/>
+          <rect x="7" y="13" width="5" height="10" rx="1" class="bm-a"/>
+          <rect x="15.5" y="9" width="5" height="18" rx="1" class="bm-b"/>
+          <rect x="24" y="13" width="5" height="10" rx="1" class="bm-a"/>
+        </svg>
+        <span>SIM Pilot Explorer</span>
+      </a>
+      <nav class="topnav-links">
+        <a href="index.html">Home</a>
+        <a href="explorer.html">Explorer</a>
+        <a href="methodology.html" class="active">Methodology</a>
+        <a href="results.html">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap narrow">
+    <p class="eyebrow">Methodology</p>
+    <h1 class="page-title">How the pilot-robust models are trained and scored</h1>
+    <p class="page-sub">Four stages turn a raw, noisy uplink pilot into a quantized SIM phase configuration &mdash; and a sum rate that is scored against the true channel the model never directly sees.</p>
+
+    <ol class="steps">
+      <li class="step">
+        <div class="step-badge">1</div>
+        <div class="step-body">
+          <h3>Pilot transmission</h3>
+          <p>Each user transmits a known pilot symbol over its (unknown to the model) channel. The base station observes <code>y = h&middot;x_pilot + n</code> at a pilot SNR drawn uniformly from &minus;10 to 30&nbsp;dB during training, so the model sees the full range of link quality it will face at inference.</p>
+        </div>
+        <svg class="step-art" viewBox="0 0 220 90" aria-hidden="true">
+          <circle class="st-node" cx="24" cy="45" r="16"/><text class="sch-label" x="24" y="49">UE</text>
+          <path class="st-wave" d="M46,45 Q60,25 74,45 Q88,65 102,45 Q116,25 130,45 Q144,65 158,45"/>
+          <rect class="st-node sq" x="172" y="29" width="32" height="32" rx="6"/><text class="sch-label" x="188" y="49">BS</text>
+        </svg>
+      </li>
+
+      <li class="step">
+        <div class="step-badge">2</div>
+        <div class="step-body">
+          <h3>Raw-pilot Transformer (&ldquo;Option 1&rdquo;)</h3>
+          <p>The Transformer consumes the <em>raw, uncorrected</em> noisy pilot observation directly &mdash; it is never given an MMSE-cleaned channel estimate. It must learn to denoise and interpret the channel implicitly, end-to-end, as part of the same network that outputs phase controls.</p>
+        </div>
+        <svg class="step-art" viewBox="0 0 220 90" aria-hidden="true">
+          <rect class="st-node sq" x="10" y="29" width="34" height="32" rx="6"/><text class="sch-label" x="27" y="49">y</text>
+          <path class="st-link" d="M44,45 L70,45"/>
+          <rect class="st-node sq accent" x="70" y="17" width="80" height="56" rx="8"/>
+          <text class="sch-label sch-light" x="110" y="41">Trans-</text>
+          <text class="sch-label sch-light" x="110" y="55">former</text>
+          <path class="st-link" d="M150,45 L176,45"/>
+          <rect class="st-node sq" x="176" y="29" width="34" height="32" rx="6"/><text class="sch-label" x="193" y="49">&theta;</text>
+        </svg>
+      </li>
+
+      <li class="step">
+        <div class="step-badge">3</div>
+        <div class="step-body">
+          <h3>Quantized SIM phase control</h3>
+          <p>The network's continuous phase output is rounded to the nearest codebook value for the target bit depth (1, 2 or 3 bits per layer) using a straight-through estimator: the forward pass quantizes, the backward pass lets gradients flow through as if it hadn't. This keeps training differentiable while matching real hardware constraints at every one of the <code>L</code> cascaded layers.</p>
+        </div>
+        <svg class="step-art" viewBox="0 0 220 90" aria-hidden="true">
+          <path class="st-wave-cont" d="M10,45 C30,15 50,75 70,45 C90,15 110,75 130,45"/>
+          <path class="st-link" d="M130,45 L150,45"/>
+          <path class="st-wave-quant" d="M150,30 L165,30 L165,60 L180,60 L180,30 L195,30 L195,60 L210,60"/>
+        </svg>
+      </li>
+
+      <li class="step">
+        <div class="step-badge">4</div>
+        <div class="step-body">
+          <h3>Evaluation against the true channel</h3>
+          <p>At test time, the resulting cascaded phase-shift matrix <code>G = D_L&middot;W_L&middot;&hellip;&middot;D_1</code> is applied to the <em>true</em> channel (never revealed to the model) to compute the achieved sum rate, swept across a fixed SNR grid from &minus;10 to 30&nbsp;dB. This is the number shown in the Explorer, and it is what is compared against a perfect-channel-knowledge reference model trained with the true channel available directly.</p>
+        </div>
+        <svg class="step-art" viewBox="0 0 220 90" aria-hidden="true">
+          <polyline class="st-metric" points="10,70 50,55 90,38 130,25 170,16 210,12"/>
+          <path class="st-ref" d="M10,20 L210,20"/>
+        </svg>
+      </li>
+    </ol>
+
+    <div class="callout">
+      <h3>Soft max-min fairness objective</h3>
+      <p>Training optimizes a soft max-min fairness loss rather than raw sum rate, so the network is pushed to lift the weakest user's rate rather than only the easiest one: <code>loss = &minus;&alpha;&middot;logsumexp(&minus;rates/&alpha;)</code>. This matters most at K=4, where naively maximizing sum rate can starve one user to boost another.</p>
+    </div>
+  </main>
+
+  <footer class="page-footer">SIM&ndash;Transformer Beamforming &middot; Flask API + vanilla JS frontend &middot; Option 1 (raw-pilot end-to-end training)</footer>
+</body>
+</html>

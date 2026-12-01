@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIM Pilot Robustness Explorer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topnav">
+    <div class="topnav-inner">
+      <a class="topnav-brand" href="index.html">
+        <svg class="brand-mark-sm" viewBox="0 0 36 36" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="7"/>
+          <rect x="7" y="13" width="5" height="10" rx="1" class="bm-a"/>
+          <rect x="15.5" y="9" width="5" height="18" rx="1" class="bm-b"/>
+          <rect x="24" y="13" width="5" height="10" rx="1" class="bm-a"/>
+        </svg>
+        <span>SIM Pilot Explorer</span>
+      </a>
+      <nav class="topnav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="explorer.html">Explorer</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="results.html">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">ICS Master Project &middot; Universit&eacute; de Rennes</p>
+        <h1>Transformer-controlled Stacked Intelligent Metasurfaces</h1>
+        <p class="hero-sub">22 dedicated Transformers, trained end-to-end on raw noisy uplink pilots, learn to drive 1&ndash;5 cascaded SIM layers under 1&ndash;3&nbsp;bit phase quantization &mdash; for both single-user and 4-user downlink beamforming.</p>
+        <div class="hero-cta">
+          <a class="btn-primary" href="explorer.html">Launch the explorer &rarr;</a>
+          <a class="btn-ghost" href="methodology.html">How it works</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 440 300" aria-hidden="true">
+          <defs>
+            <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.05"/>
+              <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.85"/>
+            </linearGradient>
+          </defs>
+          <rect class="hero-bs" x="18" y="118" width="54" height="64" rx="8"/>
+          <text class="hero-label hero-label-light" x="45" y="154">BS</text>
+
+          <g>
+            <rect class="hero-layer" x="128" y="108" width="40" height="84" rx="6"/>
+            <text class="hero-label" x="148" y="154">SIM 1</text>
+            <rect class="hero-layer" x="208" y="98" width="40" height="104" rx="6"/>
+            <text class="hero-label" x="228" y="154">SIM 2</text>
+            <rect class="hero-layer" x="288" y="108" width="40" height="84" rx="6"/>
+            <text class="hero-label" x="308" y="154">SIM 3</text>
+          </g>
+
+          <path class="hero-beam" d="M72,140 C100,140 100,150 128,150" stroke="url(#beamGrad)"/>
+          <path class="hero-beam" d="M168,150 C190,150 185,150 208,150" stroke="url(#beamGrad)"/>
+          <path class="hero-beam" d="M248,150 C268,150 265,150 288,150" stroke="url(#beamGrad)"/>
+          <path class="hero-beam" d="M328,150 C350,150 352,100 376,76" stroke="url(#beamGrad)"/>
+          <path class="hero-beam" d="M328,150 C350,150 352,150 376,150" stroke="url(#beamGrad)"/>
+          <path class="hero-beam" d="M328,150 C350,150 352,200 376,224" stroke="url(#beamGrad)"/>
+
+          <circle class="hero-user" cx="392" cy="76" r="16"/>
+          <circle class="hero-user" cx="392" cy="150" r="16"/>
+          <circle class="hero-user" cx="392" cy="224" r="16"/>
+          <text class="hero-label" x="392" y="80">U1</text>
+          <text class="hero-label" x="392" y="154">U2</text>
+          <text class="hero-label" x="392" y="228">U3</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="stat-strip">
+      <div class="strip-item"><span class="strip-n">22</span><span class="strip-l">trained models</span></div>
+      <div class="strip-item"><span class="strip-n">1&ndash;5</span><span class="strip-l">SIM layers</span></div>
+      <div class="strip-item"><span class="strip-n">1&ndash;3</span><span class="strip-l">phase bits</span></div>
+      <div class="strip-item"><span class="strip-n">1 / 4</span><span class="strip-l">users (K)</span></div>
+    </section>
+
+    <section class="feature-grid">
+      <div class="feature-card">
+        <svg class="feature-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 20 L10 10 L16 16 L24 4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="4" r="2"/></svg>
+        <h3>Pilot-robust training</h3>
+        <p>Trained end-to-end directly on the raw, uncorrected noisy pilot &mdash; no MMSE channel estimate in the loop &mdash; and evaluated across a &minus;10 to 30&nbsp;dB pilot SNR sweep.</p>
+      </div>
+      <div class="feature-card">
+        <svg class="feature-icon" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="8" width="5" height="12" rx="1"/><rect x="11.5" y="4" width="5" height="20" rx="1"/><rect x="20" y="8" width="5" height="12" rx="1"/></svg>
+        <h3>SIM layer-depth sweep</h3>
+        <p>Every model is trained and evaluated at 1 through 5 cascaded metasurface layers, exposing where extra reconfigurable layers help &mdash; and where they don&rsquo;t.</p>
+      </div>
+      <div class="feature-card">
+        <svg class="feature-icon" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10"/><path d="M14 4 L14 14 L20 17" stroke-linecap="round"/></svg>
+        <h3>Quantization-aware control</h3>
+        <p>Phase shifts at every layer are quantized to 1, 2 or 3 bits via a straight-through estimator during training, matching realistic SIM hardware constraints.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">SIM&ndash;Transformer Beamforming &middot; Flask API + vanilla JS frontend &middot; Option 1 (raw-pilot end-to-end training)</footer>
+</body>
+</html>

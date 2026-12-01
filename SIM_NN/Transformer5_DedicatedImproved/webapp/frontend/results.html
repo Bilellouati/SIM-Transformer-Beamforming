@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Results &middot; SIM Pilot Robustness Explorer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topnav">
+    <div class="topnav-inner">
+      <a class="topnav-brand" href="index.html">
+        <svg class="brand-mark-sm" viewBox="0 0 36 36" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="7"/>
+          <rect x="7" y="13" width="5" height="10" rx="1" class="bm-a"/>
+          <rect x="15.5" y="9" width="5" height="18" rx="1" class="bm-b"/>
+          <rect x="24" y="13" width="5" height="10" rx="1" class="bm-a"/>
+        </svg>
+        <span>SIM Pilot Explorer</span>
+      </a>
+      <nav class="topnav-links">
+        <a href="index.html">Home</a>
+        <a href="explorer.html">Explorer</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="results.html" class="active">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <p class="eyebrow">Results</p>
+    <h1 class="page-title">Campaign overview across all 22 trained models</h1>
+    <p class="page-sub">Computed live from the same backend data the Explorer uses &mdash; nothing on this page is hand-entered. Sum rate values are read at 30&nbsp;dB pilot SNR (the ceiling point of each curve).</p>
+
+    <section class="chart-panel">
+      <div class="chart-header"><div class="chart-title">Effect of SIM layer depth (L)</div></div>
+      <div class="legend" id="legend-layers"></div>
+      <svg id="chart-layers" viewBox="0 0 820 340" preserveAspectRatio="xMidYMid meet"></svg>
+      <p class="note">Sum rate at 30&nbsp;dB pilot SNR as the number of cascaded SIM layers increases, for 1-bit and 2-bit phase control at K=1 and K=4. A 3-bit layer sweep was not run &mdash; only L=5 was trained at 3 bits.</p>
+    </section>
+
+    <section class="chart-panel">
+      <div class="chart-header"><div class="chart-title">Effect of phase bit-depth</div></div>
+      <div class="legend" id="legend-bits"></div>
+      <svg id="chart-bits" viewBox="0 0 820 340" preserveAspectRatio="xMidYMid meet"></svg>
+      <p class="note">Sum rate at 30&nbsp;dB pilot SNR as phase resolution increases from 1 to 3 bits, at a fixed depth of L=5 SIM layers.</p>
+    </section>
+
+    <section class="table-panel">
+      <div class="table-title">Every trained combination: pilot-robust vs. perfect-CSI ceiling</div>
+      <table>
+        <thead><tr><th>K</th><th>L</th><th>Bits</th><th>Option 1 ceiling</th><th>Perfect-CSI ceiling</th><th>Delta</th></tr></thead>
+        <tbody id="summary-body"></tbody>
+      </table>
+      <p class="note" id="summary-note"></p>
+    </section>
+  </main>
+
+  <footer class="page-footer">SIM&ndash;Transformer Beamforming &middot; Flask API + vanilla JS frontend &middot; Option 1 (raw-pilot end-to-end training)</footer>
+
+  <script src="results.js"></script>
+</body>
+</html>
